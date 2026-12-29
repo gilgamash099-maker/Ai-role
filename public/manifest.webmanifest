@@ -1,0 +1,20 @@
+{
+  "id": "/",
+  "name": "Prompt Enhancer AI Studio",
+  "short_name": "PromptStudio",
+  "description": "Creative workspace for prompt engineering, AI video briefs, YouTube Shorts, music production briefs, and reusable templates.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#07080f",
+  "theme_color": "#07080f",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any"
+    }
+  ]
+}

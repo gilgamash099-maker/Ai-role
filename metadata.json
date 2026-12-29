@@ -1,0 +1,6 @@
+{
+  "name": "Prompt Enhancer AI Studio",
+  "description": "Creative workspace for prompt engineering, AI video briefs, YouTube Shorts scripts, music production briefs, and reusable templates.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
