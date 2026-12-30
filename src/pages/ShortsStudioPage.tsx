@@ -137,6 +137,10 @@ Include 3 punchy title options under 65 chars, 6 relevant hashtags starting with
         controller.signal
       );
 
+      if (controller.signal.aborted) {
+        return;
+      }
+
       let parsed: ShortsOutput | null = null;
       try {
         const cleaned = res.text.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
@@ -170,14 +174,28 @@ Include 3 punchy title options under 65 chars, 6 relevant hashtags starting with
       }
       showToast('YouTube Shorts package generated.', 'success');
     } catch (err: unknown) {
+      if (abortRef.current !== controller) {
+        return;
+      }
       if (err instanceof AIServiceError && err.code === 'CANCELLED') {
         showToast('Cancelled.', 'info');
       } else {
         setErrorMsg(err instanceof Error ? err.message : 'Failed to generate Shorts blueprint.');
       }
     } finally {
-      setIsGenerating(false);
+      if (abortRef.current === controller) {
+        abortRef.current = null;
+        setIsGenerating(false);
+      }
     }
+  };
+
+  const handleCancel = () => {
+    const active = abortRef.current;
+    abortRef.current = null;
+    active?.abort();
+    setIsGenerating(false);
+    showToast('Generation cancelled.', 'info');
   };
 
   return (
@@ -295,10 +313,7 @@ Include 3 punchy title options under 65 chars, 6 relevant hashtags starting with
           {isGenerating && (
             <button
               type="button"
-              onClick={() => {
-                abortRef.current?.abort();
-                setIsGenerating(false);
-              }}
+              onClick={handleCancel}
               className="btn-secondary !border-rose-500/40 !text-rose-500 dark:!text-rose-300"
             >
               <Square className="h-3.5 w-3.5 fill-current" />

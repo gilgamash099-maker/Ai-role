@@ -68,7 +68,7 @@ export async function generateWithGemini(
       modelUsed: data.modelUsed || payload.model,
     };
   } catch (err: unknown) {
-    if (err instanceof DOMException && err.name === 'AbortError') {
+    if ((err instanceof DOMException || err instanceof Error) && err.name === 'AbortError') {
       throw new AIServiceError('Generation cancelled.', 'CANCELLED', 499);
     }
     if (err instanceof AIServiceError) {

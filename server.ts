@@ -1,5 +1,6 @@
 import 'dotenv/config';
-import express, { Request, Response } from 'express';
+import express from 'express';
+import type { Request, Response } from 'express';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -86,7 +87,7 @@ app.post('/api/ai/generate', async (req: Request, res: Response) => {
       controller.abort();
     }
   };
-  req.on('close', onClose);
+  res.on('close', onClose);
 
   try {
     const hasImage =
@@ -218,7 +219,7 @@ app.post('/api/ai/generate', async (req: Request, res: Response) => {
 
     res.status(status).json({ error: friendly, code });
   } finally {
-    req.off('close', onClose);
+    res.off('close', onClose);
   }
 });
 
